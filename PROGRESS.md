@@ -5,16 +5,16 @@ build order (v1 code). Milestone 9 (real catalog data) is done by the owner by h
 
 ## Milestones
 
-| #   | Milestone                 | Status                                           |
-| --- | ------------------------- | ------------------------------------------------ |
-| 1   | Project setup             | Done (2026-11-09), awaiting owner go-ahead for 2 |
-| 2   | Schemas and sample data   | Not started                                      |
-| 3   | Engine                    | Not started                                      |
-| 4   | Configurator layout       | Not started                                      |
-| 5   | 3D scene                  | Not started                                      |
-| 6   | Part pages                | Not started                                      |
-| 7   | Accounts and saved builds | Not started                                      |
-| 8   | Legal and consent         | Not started                                      |
+| #   | Milestone                 | Status                                                               |
+| --- | ------------------------- | -------------------------------------------------------------------- |
+| 1   | Project setup             | Done (2026-11-09)                                                    |
+| 2   | Schemas and sample data   | Done (2026-11-10)                                                    |
+| 3   | Engine                    | Done (2026-11-10)                                                    |
+| 4   | Configurator layout       | Done (2026-11-10)                                                    |
+| 5   | 3D scene                  | Done (2026-11-10)                                                    |
+| 6   | Part pages                | Done (2026-11-11)                                                    |
+| 7   | Accounts and saved builds | Not started; needs Google OAuth and an email provider from the owner |
+| 8   | Legal and consent         | Not started                                                          |
 
 ## Decisions the plan left open
 
