@@ -24,7 +24,8 @@
     "db:studio": "drizzle-kit studio",
     "data:validate": "tsx scripts/data-validate.ts",
     "data:import": "tsx scripts/data-import.ts",
-    "models:align": "tsx scripts/models-align.ts"
+    "models:align": "tsx scripts/models-align.ts",
+    "models:extract": "tsx scripts/models-extract.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

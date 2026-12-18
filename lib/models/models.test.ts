@@ -11,7 +11,7 @@ import {
 import { describe, expect, it } from "vitest";
 import { makeGpu, makeMotherboard, makePsu } from "@/lib/engine/test-fixtures";
 import type { ModelEntry } from "@/lib/schemas";
-import { findModel, modelUrl } from "./lookup";
+import { SHOWCASE_CASE_ID, findCaseModel, findModel, modelUrl } from "./lookup";
 import { dataDimensions, dimensionMismatches, scaleToData } from "./scale";
 import { findNode, modelBounds, modelSize, nodeMatrix, snapMatrix, snapToSlot } from "./snap";
 
@@ -236,5 +236,33 @@ describe("model size and scale_to_data", () => {
       { axis: "x", modelMm: 285, dataMm: 304 },
     ]);
     expect(dimensionMismatches(model, "gpu", makeGpu({ length_mm: 287, slots: 2 }))).toEqual([]);
+  });
+});
+
+describe("findCaseModel", () => {
+  const showcase = entry({
+    id: "case-a",
+    category: "case",
+    applies_to: { part_ids: [SHOWCASE_CASE_ID] },
+  });
+
+  it("finds the case registered for the showcase", () => {
+    expect(findCaseModel([entry({}), showcase])?.id).toBe("case-a");
+  });
+
+  it("ignores case models registered for other ids, and other categories", () => {
+    const other = entry({
+      id: "case-b",
+      category: "case",
+      applies_to: { part_ids: ["some-case"] },
+    });
+    const gpu = entry({ id: "g", applies_to: { part_ids: [SHOWCASE_CASE_ID] } });
+    expect(findCaseModel([other, gpu])).toBeNull();
+  });
+
+  it("skips an unverified case unless asked, so the parametric case stays the default", () => {
+    const draft = { ...showcase, verified: false };
+    expect(findCaseModel([draft])).toBeNull();
+    expect(findCaseModel([draft], { includeUnverified: true })?.id).toBe("case-a");
   });
 });

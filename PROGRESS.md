@@ -209,6 +209,17 @@ build order (v1 code). Milestone 9 (real catalog data) is done by the owner by h
   `msi-ventus-3x-rtx-5070-oc`. Owner: testing only, not to be published. It carries MSI logos in
   its textures, which the plan rules out for the public site.
 
+### Real showcase case (2026-12-18)
+
+- **The scene loads the showcase case from the model manifest** (`findCaseModel`, entry of
+  category `case` with `part_ids: ["showcase-case"]`) through `useCaseModel`, with the parametric
+  case as placeholder and fallback, exactly like parts. Parts follow its `mount_*` nodes.
+- **`pnpm models:extract`** (`lib/models/extract.ts`) cuts named objects out of a larger scene
+  file and can add plain boxes as stand-ins. Recipes: `docs/model-recipes.md`.
+- **Case in use locally:** the shell of "Custom Gaming PC" by Yolala1232 (Sketchfab, CC-BY-4.0),
+  registered in the local-only manifest, so the public build still shows the parametric case.
+  Publishing it needs the owner's go-ahead, storage for the file, and a CC-BY credit on the site.
+
 ### Owner decisions (2026-11-10)
 
 - **Two verification flags.** `verified` = specs checked against the manufacturer's page (every
@@ -226,4 +237,6 @@ build order (v1 code). Milestone 9 (real catalog data) is done by the owner by h
 - **Model storage:** Cloudflare R2 or Vercel Blob for `.glb` files, and its keys, when the first
   real model is ready. Nothing needs it until then.
 - **`NEXT_PUBLIC_SITE_URL`:** the production domain, when there is one.
+- **Showcase case:** publish the extracted Sketchfab case (needs a credits line on the site
+  and model storage), or keep it local only.
 - **Real models:** none exist. The plan treats them as post-launch; say if you want any before.

@@ -61,3 +61,26 @@ export function modelUrl(file: string, baseUrl: string): string {
   if (/^(https?:)?\/\//.test(file) || file.startsWith("/")) return file;
   return `${baseUrl.replace(/\/+$/, "")}/${file}`;
 }
+
+/** Part id the v1 showcase case model is registered under (cases are not selectable until v2). */
+export const SHOWCASE_CASE_ID = "showcase-case";
+
+/**
+ * The model of the showcase case every build is shown in: a `case` entry whose `part_ids`
+ * contain `SHOWCASE_CASE_ID`; null means the parametric case. Same rules as `findModel`:
+ * unverified entries only with `includeUnverified`, first match in manifest order wins.
+ */
+export function findCaseModel(
+  manifest: readonly ModelEntry[],
+  options: { includeUnverified?: boolean } = {},
+): ModelEntry | null {
+  return (
+    manifest.find(
+      (entry) =>
+        entry.category === "case" &&
+        (entry.verified || options.includeUnverified) &&
+        "part_ids" in entry.applies_to &&
+        entry.applies_to.part_ids.includes(SHOWCASE_CASE_ID),
+    ) ?? null
+  );
+}

@@ -4,7 +4,7 @@ import { OrbitControls } from "@react-three/drei";
 import { useCallback, useEffect, useMemo, useRef, type RefObject } from "react";
 import { Vector3, type Box3, type Object3D } from "three";
 import { partId, type SlotPart } from "@/lib/build";
-import { buildCaseModel, buildMotherboardModel } from "@/lib/models/parametric";
+import { buildMotherboardModel } from "@/lib/models/parametric";
 import { modelBounds } from "@/lib/models/snap";
 import { BUILD_SLOTS, type BuildSlot } from "@/lib/schemas";
 import { useConfigurator } from "../configurator/configurator-provider";
@@ -18,6 +18,7 @@ import { slotPartId, useSceneState } from "./effects/scene-state";
 import { useReducedMotion } from "./effects/use-reduced-motion";
 import { useRetained } from "./effects/use-retained";
 import { PlacedPart, type PartLook } from "./placed-part";
+import { useCaseModel } from "./use-case-model";
 import { usePartModel, type PartModel } from "./use-part-model";
 
 /** Which model each filled slot is drawn with; reported to the page for tests and debugging. */
@@ -128,7 +129,7 @@ export function BuildScene({
     settled.current = true;
   }, []);
 
-  const caseModel = useMemo(() => buildCaseModel(), []);
+  const { object: caseModel } = useCaseModel(models, { lowDetail });
   const placeholderBoard = useMemo(() => buildMotherboardModel(null), []);
   // The board in use, real or placeholder: everything on the board is placed relative to it.
   const chosenBoard = usePartModel("motherboard", build.motherboard ?? null, models, { lowDetail });
